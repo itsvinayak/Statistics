@@ -45,6 +45,16 @@ test('calculates paired covariance and correlation', () => {
   assert.equal(calculatePairs([1, 2], [1]), null);
 });
 
+test('calculates excess kurtosis and Tukey outlier fences', () => {
+  const normal = calculateStats([-2, -1, 0, 1, 2]);
+  assert.equal(normal.kurtosis, -1.3);
+  const outliers = calculateStats([1, 1, 1, 2, 2, 100]);
+  assert.equal(outliers.iqr, 1);
+  assert.equal(outliers.lowerFence, -0.5);
+  assert.equal(outliers.upperFence, 3.5);
+  assert.deepEqual(outliers.outliers, [100]);
+});
+
 test('validates input', () => {
   assert.deepEqual(parseValues('1, -2.5\n3e2'), [1, -2.5, 300]);
   assert.equal(parseValues('1, invalid'), null);

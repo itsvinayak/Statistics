@@ -51,9 +51,14 @@ function calculateStats(values, mode = 'population') {
   const modes = highestFrequency === 1 ? [] : [...frequencies].filter(([, frequency]) => frequency === highestFrequency).map(([value]) => value);
   const secondMoment = sorted.reduce((sum, value) => sum + (value - mean) ** 2, 0) / count;
   const thirdMoment = sorted.reduce((sum, value) => sum + (value - mean) ** 3, 0) / count;
+  const fourthMoment = sorted.reduce((sum, value) => sum + (value - mean) ** 4, 0) / count;
   const populationSkew = secondMoment ? thirdMoment / secondMoment ** 1.5 : null;
   const skewness = populationSkew === null || (mode === 'sample' && count < 3) ? null : mode === 'sample' ? Math.sqrt(count * (count - 1)) / (count - 2) * populationSkew : populationSkew;
-  return { sorted, count, mean, modes, variance, deviation: Math.sqrt(variance), skewness, min: sorted[0], max: sorted[count - 1], median: median(sorted), q1, q3, range: sorted[count - 1] - sorted[0], iqr: q3 - q1 };
+  const kurtosis = secondMoment ? fourthMoment / secondMoment ** 2 - 3 : null;
+  const lowerFence = q1 - 1.5 * (q3 - q1);
+  const upperFence = q3 + 1.5 * (q3 - q1);
+  const outliers = sorted.filter(value => value < lowerFence || value > upperFence);
+  return { sorted, count, mean, modes, variance, deviation: Math.sqrt(variance), skewness, kurtosis, outliers, lowerFence, upperFence, min: sorted[0], max: sorted[count - 1], median: median(sorted), q1, q3, range: sorted[count - 1] - sorted[0], iqr: q3 - q1 };
 }
 
 if (typeof module !== 'undefined') module.exports = { calculateStats, calculatePairs, percentile, parseValues };
@@ -178,6 +183,31 @@ if (typeof document !== 'undefined') {
     first.forEach((value, index) => add('circle', { cx: firstMax === firstMin ? 205 : 40 + (value - firstMin) / (firstMax - firstMin) * 330, cy: secondMax === secondMin ? 105 : 180 - (second[index] - secondMin) / (secondMax - secondMin) * 150, r: 5, fill: '#db8e78', opacity: .8 }));
   }
 
+  function renderOutliers() {
+    const set = (id, value) => { document.getElementById(id).textContent = value; };
+    set('lower-fence-value', stats ? format(stats.lowerFence) : '—');
+    set('upper-fence-value', stats ? format(stats.upperFence) : '—');
+    set('outlier-value', stats ? stats.outliers.length ? stats.outliers.map(format).join(', ') : 'None' : '—');
+
+    const plot = document.getElementById('outlier-plot');
+    plot.replaceChildren();
+    if (!stats) return;
+    const namespace = 'http://www.w3.org/2000/svg';
+    const add = (name, attributes, text) => { const element = document.createElementNS(namespace, name); Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value)); if (text !== undefined) element.textContent = text; plot.appendChild(element); };
+    const span = stats.max - stats.min || 1;
+    const x = value => 55 + (value - stats.min) / span * 650;
+    add('line', { x1: 55, x2: 705, y1: 145, y2: 145, stroke: '#cbd5ca', 'stroke-width': 2 });
+    add('rect', { x: x(stats.q1), y: 112, width: Math.max(2, x(stats.q3) - x(stats.q1)), height: 66, fill: '#d8e9d2', stroke: '#91aa96' });
+    add('line', { x1: x(stats.median), x2: x(stats.median), y1: 112, y2: 178, stroke: '#527a58', 'stroke-width': 3 });
+    add('line', { x1: x(stats.min), x2: x(stats.q1), y1: 145, y2: 145, stroke: '#91aa96', 'stroke-width': 2 });
+    add('line', { x1: x(stats.q3), x2: x(stats.max), y1: 145, y2: 145, stroke: '#91aa96', 'stroke-width': 2 });
+    add('line', { x1: x(stats.lowerFence), x2: x(stats.lowerFence), y1: 95, y2: 195, stroke: '#d69a86', 'stroke-width': 1, 'stroke-dasharray': '5 5' });
+    add('line', { x1: x(stats.upperFence), x2: x(stats.upperFence), y1: 95, y2: 195, stroke: '#d69a86', 'stroke-width': 1, 'stroke-dasharray': '5 5' });
+    stats.sorted.forEach(value => add('circle', { cx: x(value), cy: 145, r: 5, fill: stats.outliers.includes(value) ? '#cc6f5b' : '#df927d', stroke: '#fff', 'stroke-width': 1 }));
+    add('text', { x: x(stats.lowerFence), y: 210, 'text-anchor': 'middle', fill: '#b47766', 'font-size': 10, 'font-family': 'DM Sans, sans-serif' }, `LF ${format(stats.lowerFence)}`);
+    add('text', { x: x(stats.upperFence), y: 210, 'text-anchor': 'middle', fill: '#b47766', 'font-size': 10, 'font-family': 'DM Sans, sans-serif' }, `UF ${format(stats.upperFence)}`);
+  }
+
   function renderLearningSections() {
     const set = (id, value) => { document.getElementById(id).textContent = value; };
     renderMath(document.getElementById('mean-formula'), mode === 'population' ? String.raw`\mu = \frac{\sum_{i=1}^{N} x_i}{N}` : String.raw`\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}`);
@@ -190,9 +220,11 @@ if (typeof document !== 'undefined') {
     set('percentile-value', stats ? format(percentile(stats.sorted, percentage)) : '—');
     renderMath(document.getElementById('skew-formula'), mode === 'population' ? String.raw`\gamma_1 = \frac{m_3}{m_2^{3/2}}` : String.raw`G_1 = \frac{\sqrt{n(n-1)}}{n-2}\,g_1`);
     set('skew-value', stats && stats.skewness !== null ? format(stats.skewness) : 'Undefined');
+    set('kurtosis-value', stats && stats.kurtosis !== null ? format(stats.kurtosis) : 'Undefined');
     set('skew-note', mode === 'population' ? 'Population skewness uses the second and third central moments. It is undefined when all values are equal.' : 'Adjusted sample skewness requires at least three observations and nonzero variation. The unadjusted skewness is defined in the symbol guide.');
     renderHistogram();
     renderPairs();
+    renderOutliers();
   }
 
   function update() {

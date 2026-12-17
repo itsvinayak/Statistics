@@ -45,6 +45,7 @@
           <a class="map-node" href="#quartiles"><span>04</span><strong>Position</strong><small>Percentiles & five-number summary</small></a>
           <a class="map-node" href="#distribution"><span>05</span><strong>Shape</strong><small>Histogram & skewness</small></a>
           <a class="map-node map-node-accent" href="#relationships"><span>06</span><strong>Relationships</strong><small>Covariance & correlation</small></a>
+          <a class="map-node" href="#outliers"><span>07</span><strong>Outliers & shape</strong><small>Fences & distribution plots</small></a>
         </div>
         <div class="map-branches"><span>Center and position summarize location.</span><span>Spread explains how far values vary.</span><span>Shape shows asymmetry.</span><span>Relationships compare two variables.</span></div>
       </div>
@@ -61,6 +62,17 @@
     <section class="workspace" id="explore">
       <div class="wrap">
         <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SESSION 02 / YOUR DATA, YOUR DISCOVERY</div><h2>Let's explore.</h2></div><p>Change the numbers and watch the story unfold.</p></div>
+        <div class="session-index" aria-label="Session 2 topic index">
+          <div class="session-index-title"><span>SESSION 02 INDEX</span><strong>Follow this order</strong></div>
+          <ol>
+            <li><a href="#central-tendency"><span>01</span><strong>Mean, Median, Mode</strong></a></li>
+            <li><a href="#explore"><span>02</span><strong>Range, Variance, Standard Deviation</strong></a></li>
+            <li><a href="#quartiles"><span>03</span><strong>Quartiles, Percentiles, IQR</strong></a></li>
+            <li><a href="#distribution"><span>04</span><strong>Skewness, Kurtosis</strong></a></li>
+            <li><a href="#relationships"><span>05</span><strong>Covariance, Correlation</strong></a></li>
+            <li><a href="#outliers"><span>06</span><strong>Outliers and distribution visualization</strong></a></li>
+          </ol>
+        </div>
         <nav class="topic-nav" aria-label="Related statistics topics"><span>RELATED TOPICS</span><a href="#central-tendency">Central tendency</a><a href="#explore">Spread</a><a href="#quartiles">Position</a><a href="#distribution">Shape</a><a href="#relationships">Relationships</a></nav>
         <div class="lab-layout">
           <aside class="input-panel">
@@ -114,7 +126,7 @@
       <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 06 / THE SHAPE OF THINGS</div><h2>Histogram & skewness</h2></div><p>Look beyond the average to see the shape of the distribution.</p></div>
       <div class="relation-strip"><span><b>BUILDS FROM</b><a href="#central-tendency">Mean</a><a href="#explore">Variance</a></span><span><b>CONNECTS TO</b><a href="#quartiles">Percentiles</a></span><span><b>NEXT</b><a href="#relationships">Compare variables →</a></span></div>
       <div class="distribution-layout"><div><div class="distribution-head"><div><h3>Histogram</h3><p class="topic-description">A histogram groups values into intervals, or bins. Each bar shows how many observations fall in that interval.</p></div><label class="bin-control" for="bin-count">BINS <select id="bin-count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></label></div><div id="histogram" class="histogram" role="img" aria-label="Histogram of your dataset"></div><p id="histogram-note" class="method-explanation"></p></div>
-      <article class="skew-panel"><div class="panel-kicker">DIRECTION OF THE TAIL</div><h3>Skewness</h3><p class="topic-description">Skewness measures asymmetry. Positive values indicate a longer right tail; negative values indicate a longer left tail. Zero indicates no moment-based skew.</p><div class="topic-formula" id="skew-formula">g₁ = m₃ / m₂^(3/2)</div><div class="topic-result"><span>YOUR SKEWNESS</span><strong id="skew-value">—</strong></div><p id="skew-note" class="method-explanation"></p><p class="method-explanation">m₂ and m₃ are the averages of the squared and cubed deviations from the mean.</p></article></div>
+      <article class="skew-panel"><div class="panel-kicker">DIRECTION AND TAILEDNESS</div><h3>Skewness & kurtosis</h3><p class="topic-description">Skewness measures asymmetry. Kurtosis describes tail heaviness relative to a normal distribution.</p><div class="topic-formula" id="skew-formula">g₁ = m₃ / m₂^(3/2)</div><div class="topic-result"><span>YOUR SKEWNESS</span><strong id="skew-value">—</strong></div><div class="topic-formula" data-tex="g_2 = \frac{m_4}{m_2^2}-3">Excess kurtosis = m₄ / m₂² − 3</div><div class="topic-result"><span>YOUR EXCESS KURTOSIS</span><strong id="kurtosis-value">—</strong></div><p id="skew-note" class="method-explanation"></p><p class="method-explanation">m₂, m₃, and m₄ are the averages of the squared, cubed, and fourth-power deviations from the mean. Excess kurtosis compares with 0 for a normal distribution.</p></article></div>
     </section>
     <section class="learning-band paired-band" id="relationships"><div class="wrap">
       <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 07 / BETTER TOGETHER</div><h2>Correlation & covariance</h2></div><p>Explore how two variables move together.</p></div>
@@ -122,6 +134,14 @@
       <div class="paired-layout"><div class="paired-input"><h3>Add a second variable</h3><p class="topic-description">Your first dataset is X. Enter one Y value for each X value, in the same order.</p><label for="paired-input">Y VALUES</label><textarea id="paired-input" rows="4" spellcheck="false">3, 5, 5, 6, 7, 9, 8, 11, 12, 14</textarea><p id="paired-status" class="method-explanation" aria-live="polite"></p><svg id="scatterplot" viewBox="0 0 400 220" role="img" aria-label="Scatterplot of paired X and Y values"></svg></div>
       <div class="paired-measures"><article><span class="topic-index coral">01</span><h3>Covariance</h3><p class="topic-description">Measures how two variables vary together. The sign indicates direction, while its magnitude depends on the units used.</p><div class="topic-formula" id="covariance-formula">Cov(X, Y) = Σ[(x − μₓ)(y − μᵧ)] / N</div><div class="topic-result"><span>YOUR COVARIANCE</span><strong id="covariance-value">—</strong></div></article><article><span class="topic-index blue">02</span><h3>Correlation</h3><p class="topic-description">Pearson correlation standardizes covariance to a value from −1 to 1. It describes linear association, not causation.</p><div class="topic-formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2\sum_{i=1}^{n}(y_i-\bar{y})^2}}">r = Σ[(x − x̄)(y − ȳ)] / √(Σ(x − x̄)² Σ(y − ȳ)²)</div><div class="topic-result"><span>YOUR CORRELATION</span><strong id="correlation-value">—</strong></div></article></div></div>
     </div></section>
+    <section class="learning-section wrap" id="outliers">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 06 / OUTLIERS & DISTRIBUTION</div><h2>Outliers and distribution visualization</h2></div><p>Identify unusually distant values and see how they affect the distribution.</p></div>
+      <div class="outlier-layout">
+        <div class="outlier-boxplot"><h3>Tukey 1.5 × IQR fences</h3><p class="topic-description">Values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR are flagged as potential outliers.</p><svg id="outlier-plot" viewBox="0 0 760 220" role="img" aria-label="Outlier and whisker visualization"></svg></div>
+        <div class="outlier-measures"><div><span>LOWER FENCE</span><strong id="lower-fence-value">—</strong></div><div><span>UPPER FENCE</span><strong id="upper-fence-value">—</strong></div><div class="outlier-count"><span>POTENTIAL OUTLIERS</span><strong id="outlier-value">—</strong></div></div>
+      </div>
+      <div class="relation-strip"><span><b>BUILDS FROM</b><a href="#quartiles">Quartiles & IQR</a></span><span><b>CONNECTS TO</b><a href="#distribution">Histogram & shape</a></span><span><b>REFERENCE</b><a href="#symbols">Symbols & formulas →</a></span></div>
+    </section>
     <section class="learning-section wrap" id="symbols"><div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE / READING THE FORMULAS</div><h2>What the symbols mean</h2></div><p>A guide to the notation used throughout the page.</p></div>
       <dl class="symbol-grid">
         <div><dt data-tex="X,\ Y">X, Y</dt><dd>Variables being observed; X is the first dataset and Y is its paired dataset.</dd></div>
@@ -136,7 +156,9 @@
         <div><dt data-tex="x_{\min},\ x_{\max}">xmin, xmax</dt><dd>The smallest and largest observations in the dataset.</dd></div>
         <div><dt data-tex="Q_1,\ Q_3,\ \operatorname{IQR}">Q1, Q3, IQR</dt><dd>The first quartile, third quartile, and their difference, the interquartile range.</dd></div>
         <div><dt data-tex="p,\ h">p, h</dt><dd>The requested percentile from 0 to 100 and its zero-indexed position in the sorted data.</dd></div>
-        <div><dt data-tex="m_2,\ m_3">m₂, m₃</dt><dd>The average squared and cubed deviations from the observed mean, respectively.</dd></div>
+        <div><dt data-tex="m_2,\ m_3,\ m_4">m₂, m₃, m₄</dt><dd>The average squared, cubed, and fourth-power deviations from the observed mean, respectively.</dd></div>
+        <div><dt data-tex="g_2 = \frac{m_4}{m_2^2}-3">g₂</dt><dd>Excess kurtosis. It compares tail heaviness with a normal distribution and equals approximately 0 for a normal shape.</dd></div>
+        <div><dt data-tex="LF=Q_1-1.5IQR,\ UF=Q_3+1.5IQR">LF, UF</dt><dd>Lower and upper Tukey fences. Values outside these fences are potential outliers.</dd></div>
         <div><dt data-tex="\gamma_1,\ g_1,\ G_1">γ₁, g₁, G₁</dt><dd>Population skewness, unadjusted sample skewness, and adjusted sample skewness. Both unadjusted forms use the ratio below.</dd><dd class="symbol-equation" data-tex="g_1 = \frac{m_3}{m_2^{3/2}}">g₁ = m₃ / m₂^(3/2)</dd></div>
         <div><dt data-tex="\operatorname{Cov}(X,Y),\ s_{xy}">Cov(X,Y), sxy</dt><dd>Population covariance and sample covariance of paired variables X and Y.</dd></div>
         <div><dt data-tex="r">r</dt><dd>Pearson correlation, a unitless measure of linear association between paired variables.</dd></div>
