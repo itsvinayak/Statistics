@@ -46,7 +46,8 @@
           <a class="map-node" href="#distribution"><span>05</span><strong>Shape</strong><small>Histogram & skewness</small></a>
           <a class="map-node map-node-accent" href="#relationships"><span>06</span><strong>Relationships</strong><small>Covariance & correlation</small></a>
           <a class="map-node" href="#outliers"><span>07</span><strong>Outliers & shape</strong><small>Fences & distribution plots</small></a>
-        </div>
+          <b class="map-arrow" aria-hidden="true">→</b>
+          <a class="map-node map-node-accent" href="#advanced-topics"><span>08</span><strong>Advanced</strong><small>Probability, inference & AI</small></a>
         <div class="map-branches"><span>Center and position summarize location.</span><span>Spread explains how far values vary.</span><span>Shape shows asymmetry.</span><span>Relationships compare two variables.</span></div>
       </div>
     </section>
@@ -166,6 +167,238 @@
         <div><dt data-tex="\sqrt{\phantom{x}},\ {^2},\ {^{3/2}},\ \approx">√, ², ³⁄², ≈</dt><dd>Square root, square, power of three halves, and approximately equal. Displayed calculations may be rounded.</dd></div>
         <div><dt data-tex="=,\ -,\ \frac{a}{b}">=, −, a/b</dt><dd>Equals, subtraction, and division: the numerator a is divided by the denominator b.</dd></div>
       </dl>
+    </section>
+    <section class="learning-section wrap" id="advanced-topics">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADVANCED / BEYOND BASICS</div><h2>Beyond descriptive statistics</h2></div><p>Explore probability, inference, and advanced concepts essential for AI and machine learning.</p></div>
+      <div class="advanced-content">
+        <div class="concept-group">
+          <h3>Probability Theory</h3>
+          <p class="concept-intro">Understand uncertainty and random events.</p>
+          <ul class="concept-list">
+            <li>Sample space and events</li>
+            <li>Conditional probability</li>
+            <li>Bayes' theorem</li>
+            <li>Independent and dependent events</li>
+            <li>Random variables</li>
+            <li>Expected value</li>
+            <li>Variance and moments</li>
+          </ul>
+        </div>
+        <div class="concept-group">
+          <h3>Probability Distributions</h3>
+          <p class="concept-intro">Understand how data is distributed.</p>
+          <ul class="concept-list">
+            <li>Bernoulli distribution</li>
+            <li>Binomial distribution</li>
+            <li>Uniform distribution</li>
+            <li>Gaussian / Normal distribution</li>
+            <li>Poisson distribution</li>
+            <li>Exponential distribution</li>
+            <li>Multinomial distribution</li>
+            <li>Beta and Gamma distributions</li>
+            <li>Chi-square, Student's t, F-distributions</li>
+          </ul>
+        </div>
+        <div class="concept-group">
+          <h3>Inferential Statistics</h3>
+          <p class="concept-intro">Draw conclusions from samples.</p>
+          <ul class="concept-list">
+            <li>Population vs Sample</li>
+            <li>Sampling techniques</li>
+            <li>Sampling distributions</li>
+            <li>Central Limit Theorem</li>
+            <li>Standard Error</li>
+            <li>Confidence Intervals</li>
+            <li>Hypothesis Testing</li>
+            <li>p-value</li>
+            <li>Type I and Type II errors</li>
+            <li>Statistical significance</li>
+          </ul>
+        </div>
+        <div class="concept-group">
+          <h3>Statistical Modelling</h3>
+          <p class="concept-intro">Model relationships between variables.</p>
+          <ul class="concept-list">
+            <li>Linear Regression</li>
+            <li>Multiple Regression</li>
+            <li>Logistic Regression</li>
+            <li>Maximum Likelihood Estimation (MLE)</li>
+            <li>Maximum A Posteriori (MAP)</li>
+            <li>Bayesian Statistics</li>
+            <li>ANOVA</li>
+            <li>Regularization</li>
+          </ul>
+        </div>
+        <div class="concept-group">
+          <h3>Multivariate Statistics</h3>
+          <p class="concept-intro">Understand relationships between multiple variables.</p>
+          <ul class="concept-list">
+            <li>Joint and Marginal Distributions</li>
+            <li>Conditional Distributions</li>
+            <li>Multivariate Gaussian</li>
+            <li>Covariance Matrix</li>
+            <li>Correlation Matrix</li>
+            <li>Principal Component Analysis (PCA)</li>
+            <li>Eigenvalues and Eigenvectors</li>
+            <li>Mahalanobis Distance</li>
+          </ul>
+        </div>
+        <div class="concept-group">
+          <h3>Advanced Statistics for AI</h3>
+          <p class="concept-intro">Concepts used in modern ML and deep learning.</p>
+          <ul class="concept-list">
+            <li>Entropy and Cross Entropy</li>
+            <li>KL Divergence</li>
+            <li>Jensen-Shannon Divergence</li>
+            <li>Mutual Information</li>
+            <li>Information Gain</li>
+            <li>Markov Chains</li>
+            <li>Bayesian Inference</li>
+            <li>Monte Carlo Methods</li>
+            <li>Bootstrap Sampling</li>
+            <li>Variational Inference</li>
+          </ul>
+        </div>
+      </div>
+      <div class="concepts-mapping">
+        <h3>Statistics Concepts Mapped to AI/ML</h3>
+        <div class="table-wrapper">
+          <table class="concepts-table">
+            <thead>
+              <tr>
+                <th>Statistical Concept</th>
+                <th>AI/ML Application</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Mean, variance, SD</td><td>Data normalization</td></tr>
+              <tr><td>Covariance</td><td>Feature relationships</td></tr>
+              <tr><td>Probability</td><td>Classification</td></tr>
+              <tr><td>Bayes theorem</td><td>Naive Bayes</td></tr>
+              <tr><td>Gaussian distribution</td><td>Gaussian models, GMM</td></tr>
+              <tr><td>MLE</td><td>Model parameter estimation</td></tr>
+              <tr><td>MAP</td><td>Bayesian learning</td></tr>
+              <tr><td>Entropy</td><td>Decision trees</td></tr>
+              <tr><td>Cross entropy</td><td>Classification loss</td></tr>
+              <tr><td>KL divergence</td><td>VAEs, knowledge distillation</td></tr>
+              <tr><td>PCA</td><td>Dimensionality reduction</td></tr>
+              <tr><td>Hypothesis testing</td><td>A/B testing</td></tr>
+              <tr><td>Confidence intervals</td><td>Model evaluation</td></tr>
+              <tr><td>Sampling</td><td>Dataset preparation</td></tr>
+              <tr><td>Markov chains</td><td>Reinforcement learning</td></tr>
+              <tr><td>Monte Carlo</td><td>Probabilistic inference</td></tr>
+              <tr><td>Mutual information</td><td>Feature selection</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="important-formulas">
+        <h3>Important Formulas to Master</h3>
+        <div class="table-wrapper">
+          <table class="formulas-table">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Formula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Mean</td><td class="formula-cell" data-tex="\mu=\frac{\sum x_i}{N}">μ = Σxᵢ / N</td></tr>
+              <tr><td>Variance</td><td class="formula-cell" data-tex="\sigma^2=\frac{\sum(x_i-\mu)^2}{N}">σ² = Σ(xᵢ − μ)² / N</td></tr>
+              <tr><td>Standard deviation</td><td class="formula-cell" data-tex="\sigma=\sqrt{\sigma^2}">σ = √σ²</td></tr>
+              <tr><td>Z-score</td><td class="formula-cell" data-tex="z=\frac{x-\mu}{\sigma}">z = (x − μ) / σ</td></tr>
+              <tr><td>IQR</td><td class="formula-cell" data-tex="Q_3-Q_1">Q₃ − Q₁</td></tr>
+              <tr><td>Covariance</td><td class="formula-cell" data-tex="\frac{\sum(x_i-\bar x)(y_i-\bar y)}{N}">Σ(xᵢ − x̄)(yᵢ − ȳ) / N</td></tr>
+              <tr><td>Bayes theorem</td><td class="formula-cell" data-tex="P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}">P(A|B) = P(B|A)P(A) / P(B)</td></tr>
+              <tr><td>Expected value</td><td class="formula-cell" data-tex="E[X]=\sum xP(x)">E[X] = ΣxP(x)</td></tr>
+              <tr><td>Entropy</td><td class="formula-cell" data-tex="H(X)=-\sum p(x)\log p(x)">H(X) = −Σp(x)log(p(x))</td></tr>
+              <tr><td>Standard error</td><td class="formula-cell" data-tex="SE=\frac{\sigma}{\sqrt n}">SE = σ / √n</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="priority-roadmap">
+        <h3>Priority Order for AI/ML Learning</h3>
+        <div class="roadmap-container">
+          <div class="roadmap-item">
+            <span class="priority-number">1</span>
+            <div>
+              <strong>Mean, Median, Mode, Variance, SD, IQR</strong>
+              <p>Foundational descriptive statistics</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">2</span>
+            <div>
+              <strong>Probability and Conditional Probability</strong>
+              <p>Understanding uncertainty basics</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">3</span>
+            <div>
+              <strong>Bayes Theorem and Random Variables</strong>
+              <p>Core probabilistic reasoning</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">4</span>
+            <div>
+              <strong>Normal, Binomial, Bernoulli, Poisson</strong>
+              <p>Essential probability distributions</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">5</span>
+            <div>
+              <strong>Expectation, Variance, Covariance</strong>
+              <p>Measuring central tendency and relationships</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">6</span>
+            <div>
+              <strong>Sampling and Central Limit Theorem</strong>
+              <p>Bridge to inferential statistics</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">7</span>
+            <div>
+              <strong>MLE and MAP</strong>
+              <p>Parameter estimation methods</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">8</span>
+            <div>
+              <strong>Entropy, Cross Entropy, KL Divergence</strong>
+              <p>Information theory for AI</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">9</span>
+            <div>
+              <strong>Hypothesis Testing and Confidence Intervals</strong>
+              <p>Statistical inference techniques</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">10</span>
+            <div>
+              <strong>Multivariate Gaussian and PCA</strong>
+              <p>Multi-dimensional data analysis</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="priority-number">11</span>
+            <div>
+              <strong>Bayesian Statistics and Monte Carlo</strong>
+              <p>Advanced probabilistic methods</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-mark">∴</span><span>STATISTICS<span class="brand-dot">.</span></span></a><span>MAKING SENSE OF THE NUMBERS, ONE STEP AT A TIME.</span><a href="#top">BACK TO TOP ↑</a></footer>
