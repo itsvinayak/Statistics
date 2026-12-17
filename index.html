@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Descriptive Statistics | Statistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Statistics home"><span class="brand-mark">∴</span><span>STATISTICS<span class="brand-dot">.</span></span></a>
+    <div class="topbar-right"><span class="topbar-label">AN INTERACTIVE FIELD GUIDE</span><span class="edition">01 / STATISTICS</span></div>
+  </header>
+  <main id="top">
+    <section class="intro wrap">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE BASICS, MADE VISIBLE</div>
+        <h1>Get a feel for<br><span>your data.</span></h1>
+        <p>Numbers tell a story. Descriptive statistics help you see its shape, spread, and surprises.</p>
+        <a class="text-link" href="#introduction">START LEARNING <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="art-label">A LITTLE PERSPECTIVE <span>✳</span></div>
+        <div class="art-plot"><span class="art-grid grid-one"></span><span class="art-grid grid-two"></span><span class="art-grid grid-three"></span><div class="art-bars"><i style="--height:24%"></i><i style="--height:38%"></i><i style="--height:59%"></i><i style="--height:82%"></i><i style="--height:96%"></i><i style="--height:75%"></i><i style="--height:52%"></i><i style="--height:31%"></i><i style="--height:17%"></i></div></div>
+        <div class="art-caption"><span>THE BEAUTY IS IN THE SPREAD</span><span>FIG. 01</span></div>
+        <div class="art-stamp">DATA<br>IN<br>FOCUS <span>↗</span></div>
+      </div>
+    </section>
+    <section class="foundation wrap" id="introduction">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SESSION 01 / THE FOUNDATION</div><h2>Introduction to statistics</h2></div><p>From observations to understanding, decisions, and action.</p></div>
+      <div class="foundation-intro"><div><h3>What is statistics?</h3><p>Statistics is the practice of collecting, organizing, analyzing, and interpreting data to understand questions and inform decisions. We can describe a group we have measured or use a sample to learn about a larger population.</p></div><div class="analysis-path" aria-label="A common statistical analysis process"><span>QUESTION</span><b>→</b><span>SAMPLE DATA</span><b>→</b><span>ANALYSIS</span><b>→</b><span>POPULATION INSIGHT</span><small>A representative sample and appropriate methods are needed for reliable inference.</small></div></div>
+      <div class="foundation-block" id="applications"><div class="panel-kicker">01 / PUTTING DATA TO WORK</div><h3>Applications of statistics</h3><div class="application-list"><article><span>01</span><div><h4>Explore & summarize</h4><p>Find patterns, typical values, variation, and unusual observations in data.</p></div></article><article><span>02</span><div><h4>Build & validate models</h4><p>Develop models from data and evaluate how well their predictions generalize.</p></div></article><article><span>03</span><div><h4>Test hypotheses</h4><p>Use sample evidence to assess a claim while accounting for uncertainty.</p></div></article><article><span>04</span><div><h4>Optimize & improve efficiency</h4><p>Compare alternatives and identify changes that improve an outcome or process.</p></div></article><article><span>05</span><div><h4>Report findings</h4><p>Communicate results, uncertainty, and limitations clearly to support decisions.</p></div></article></div></div>
+      <div class="foundation-block" id="statistics-types"><div class="panel-kicker">02 / TWO WAYS TO ASK</div><h3>Types of statistics</h3><p class="foundation-lead">The distinction is whether the question describes observed data or draws a conclusion beyond it.</p><div class="comparison-scroll"><table class="comparison-table"><caption>Descriptive and inferential statistics compared</caption><thead><tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Example question</th></tr></thead><tbody><tr><th scope="row">Descriptive statistics</th><td>Summarizes and organizes observed data so its main features are easier to understand.</td><td>What is the average height of all students in this classroom?</td></tr><tr><th scope="row">Inferential statistics</th><td>Uses sample data to estimate or test claims about a population, accounting for uncertainty.</td><td>What can the heights of a representative sample of students tell us about the average height of all students in the college?</td></tr></tbody></table></div></div>
+      <div class="foundation-block" id="population-sample"><div class="panel-kicker">03 / THE GROUP AND ITS SUBSET</div><h3>Population & sample data</h3><div class="comparison-columns"><article><span class="topic-index green">N</span><h4>Population</h4><p>The entire set of individuals or objects of interest in a study. It contains every member of the defined group.</p><p>A <strong>parameter</strong> summarizes a population, such as the population mean μ or variance σ².</p><p class="example-line"><strong>School example:</strong> Every student in the school when studying that school's students.</p></article><article><span class="topic-index coral">n</span><h4>Sample</h4><p>A subset selected from the population to help us learn about the whole group. The selection method matters for how well it represents the population.</p><p>A <strong>statistic</strong> summarizes a sample, such as the sample mean x̄ or variance s².</p><p class="example-line"><strong>School example:</strong> A randomly selected group of students from that school.</p></article></div></div>
+      <div class="foundation-block" id="data-types"><div class="panel-kicker">04 / ORGANIZING OBSERVATIONS</div><h3>Types of data</h3><p class="foundation-lead">Data can represent a numerical measurement or a category. Each branch has useful distinctions.</p><div class="tree-wrap"><ul class="data-tree"><li><span class="tree-root">DATA</span><ul><li><span class="tree-branch">Numerical <small>Quantitative</small></span><ul><li><strong>Discrete</strong><small>Countable values<br>e.g., number of students</small></li><li><strong>Continuous</strong><small>Measurements on a continuum<br>e.g., height</small></li></ul></li><li><span class="tree-branch">Categorical <small>Qualitative</small></span><ul><li><strong>Nominal</strong><small>Unordered categories<br>e.g., eye color</small></li><li><strong>Ordinal</strong><small>Ordered categories<br>e.g., satisfaction rating</small></li></ul></li></ul></li></ul></div></div>
+      <div class="foundation-block" id="measurement-scales"><div class="panel-kicker">05 / HOW VALUES ARE MEASURED</div><h3>Scales of measurement</h3><div class="scale-list"><article><span>01</span><h4>Nominal</h4><p>Labels distinguish categories without a natural order. <strong>Example:</strong> blood type.</p></article><article><span>02</span><h4>Ordinal</h4><p>Categories have a meaningful order, but gaps between them need not be equal. <strong>Example:</strong> satisfaction levels.</p></article><article><span>03</span><h4>Interval</h4><p>Ordered numeric values have equal differences, but zero is not an absolute absence. <strong>Example:</strong> temperature in °C.</p></article><article><span>04</span><h4>Ratio</h4><p>Equal differences and a meaningful zero make ratios meaningful. <strong>Example:</strong> height or weight.</p></article></div></div>
+    </section>
+    <section class="workspace" id="explore">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SESSION 02 / YOUR DATA, YOUR DISCOVERY</div><h2>Let's explore.</h2></div><p>Change the numbers and watch the story unfold.</p></div>
+        <nav class="topic-nav" aria-label="Statistics topics"><a href="#introduction">Introduction</a><a href="#applications">Applications</a><a href="#statistics-types">Types of statistics</a><a href="#population-sample">Population & sample</a><a href="#data-types">Types of data</a><a href="#measurement-scales">Measurement scales</a><a href="#explore">Spread</a><a href="#sample-variance">Why n − 1?</a><a href="#random-variables">Random variables</a><a href="#central-tendency">Central tendency</a><a href="#quartiles">Quartiles & percentiles</a><a href="#distribution">Distribution</a><a href="#relationships">Relationships</a><a href="#symbols">Symbol guide</a></nav>
+        <div class="lab-layout">
+          <aside class="input-panel">
+            <div class="panel-kicker"><span>01 / INPUT</span><span class="sparkle">✳</span></div>
+            <h3>Start with a dataset</h3>
+            <p>Enter numbers separated by commas, spaces, or new lines.</p>
+            <label for="data-input">YOUR NUMBERS</label>
+            <textarea id="data-input" spellcheck="false" rows="4">4, 5, 6, 7, 8, 8, 9, 10, 12, 15</textarea>
+            <div class="input-meta"><span id="input-status" aria-live="polite">10 values</span><button id="reset-button" type="button">Reset example ↺</button></div>
+            <div class="divider"></div>
+            <div class="setting-heading"><span>CALCULATE AS</span><span class="info" title="Choose whether the data represents an entire population or a sample." aria-label="Choose whether the data represents an entire population or a sample.">i</span></div>
+            <div class="segmented" role="group" aria-label="Dataset type"><button class="active" type="button" data-mode="population" aria-pressed="true">Population</button><button type="button" data-mode="sample" aria-pressed="false">Sample</button></div>
+            <p class="setting-note" id="mode-note">All values in the group you're studying.</p>
+            <div class="input-footer"><span>✳</span><p>A little context goes a long way. Try adding an unusually large number.</p></div>
+          </aside>
+          <div class="results-panel">
+            <div class="visual-header"><div><div class="panel-kicker">02 / VISUALIZE</div><h3>The shape of your data</h3></div><div class="live"><span></span> LIVE VIEW</div></div>
+            <div class="plot-wrap"><svg id="plot" viewBox="0 0 760 220" role="img" aria-label="Number line showing the distribution and quartiles of your data"></svg><div id="plot-empty" class="plot-empty" hidden>Add at least two valid numbers to see your data.</div></div>
+            <div class="plot-legend"><span><i class="legend-dot"></i> DATA POINT</span><span><i class="legend-box"></i> MIDDLE 50%</span><span><i class="legend-median"></i> MEDIAN</span></div>
+            <div class="stats-header"><div><div class="panel-kicker">03 / THE BREAKDOWN</div><h3>Four ways to look at spread</h3></div><span class="stats-hint">SELECT A MEASURE TO LEARN MORE ↗</span></div>
+            <div class="stat-grid" id="stat-grid">
+              <button type="button" class="stat-card active" data-stat="range" aria-pressed="true"><span class="stat-top"><span>01 <span class="stat-icon coral">↔</span></span><span class="card-arrow">↗</span></span><span class="stat-name">Range</span><strong id="range-value">—</strong><span class="stat-caption">THE FULL SPREAD</span></button>
+              <button type="button" class="stat-card" data-stat="variance" aria-pressed="false"><span class="stat-top"><span>02 <span class="stat-icon blue">✳</span></span><span class="card-arrow">↗</span></span><span class="stat-name">Variance</span><strong id="variance-value">—</strong><span class="stat-caption">THE SQUARED SPREAD</span></button>
+              <button type="button" class="stat-card" data-stat="deviation" aria-pressed="false"><span class="stat-top"><span>03 <span class="stat-icon yellow">∿</span></span><span class="card-arrow">↗</span></span><span class="stat-name">Standard deviation</span><strong id="deviation-value">—</strong><span class="stat-caption">THE TYPICAL SPREAD</span></button>
+              <button type="button" class="stat-card" data-stat="iqr" aria-pressed="false"><span class="stat-top"><span>04 <span class="stat-icon green">▥</span></span><span class="card-arrow">↗</span></span><span class="stat-name">Interquartile range</span><strong id="iqr-value">—</strong><span class="stat-caption">THE MIDDLE SPREAD</span></button>
+            </div>
+          </div>
+        </div>
+        <section class="explanation" aria-live="polite" aria-atomic="true"><div class="explanation-number" id="detail-number">01</div><div class="explanation-copy"><div class="panel-kicker">A CLOSER LOOK</div><h3 id="detail-title">Range</h3><p id="detail-description"></p><p class="detail-insight" id="detail-insight"></p></div><div class="formula-block"><div class="panel-kicker">THE FORMULA</div><div class="formula" id="detail-formula"></div><p id="detail-calculation"></p><a class="symbol-link" href="#symbols">What do the symbols mean? →</a></div></section>
+        <p class="method-note">A NOTE ON QUARTILES <span>We use the median of each half of the sorted dataset, excluding the overall median when there is an odd number of values.</span></p>
+      </div>
+    </section>
+    <section class="concept-band" id="sample-variance"><div class="wrap concept-layout"><div><div class="eyebrow"><span class="eyebrow-line"></span> SESSION 02 / A CLOSER LOOK</div><h2>Why divide by n − 1?</h2></div><div><p>When we calculate sample variance, we first estimate the population mean using the sample mean. Because the deviations from that sample mean must sum to zero, only n − 1 deviations are free to vary: one degree of freedom is used to estimate the mean.</p><p>Dividing the sum of squared deviations by n − 1 rather than n is called <strong>Bessel's correction</strong>. For independent, identically distributed observations with finite variance, it makes sample variance an unbiased estimator of population variance. The sample standard deviation itself is not generally unbiased.</p><div class="topic-formula" data-tex="s^2 = \frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}">s² = Σ(x − x̄)² / (n − 1)</div></div></div></section>
+    <section class="concept-band" id="random-variables"><div class="wrap concept-layout"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE FOUNDATION</div><h2>What is a random variable?</h2></div><div><p>A random variable assigns a numerical value to an outcome. It can be discrete, like the number of calls received, or continuous, like the time spent on a call.</p><p>Here, the numbers you enter are observed values of X. A population describes the whole group; a sample is a subset used to learn about it. N and n denote their respective counts, and Σ means to sum across observations.</p></div></div></section>
+    <section class="learning-section wrap" id="central-tendency">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 04 / FINDING THE CENTER</div><h2>Measures of central tendency</h2></div><p>Three ways to describe a typical value in the same dataset.</p></div>
+      <div class="topic-grid central-grid">
+        <article class="topic-item"><span class="topic-index coral">01</span><h3>Mean <span>Average</span></h3><p>The sum of all values divided by the number of values. Every observation contributes to the result, so extremes can pull it in their direction.</p><div class="topic-formula" id="mean-formula">μ = Σx / N</div><div class="topic-result"><span>YOUR MEAN</span><strong id="mean-value">—</strong></div></article>
+        <article class="topic-item"><span class="topic-index blue">02</span><h3>Median</h3><p>The middle value after sorting the data. With an even number of values, it is the average of the two middle values.</p><div class="topic-formula">Middle of sorted values</div><div class="topic-result"><span>YOUR MEDIAN</span><strong id="median-value">—</strong></div></article>
+        <article class="topic-item"><span class="topic-index yellow">03</span><h3>Mode</h3><p>The most frequently occurring value. There can be more than one mode; when every value occurs once, there is no mode.</p><div class="topic-formula">Value(s) with highest frequency</div><div class="topic-result"><span>YOUR MODE</span><strong id="mode-value">—</strong></div></article>
+      </div>
+    </section>
+    <section class="learning-band" id="quartiles"><div class="wrap">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 05 / POSITION IN THE DATA</div><h2>Quartiles & percentiles</h2></div><p>See where a value sits within the distribution.</p></div>
+      <div class="quartile-layout"><div><h3>Five-number summary</h3><p class="topic-description">The minimum, first quartile, median, third quartile, and maximum summarize the center and spread of a dataset.</p><div class="summary-row"><div><span>MIN</span><strong id="summary-min">—</strong></div><div><span>Q1</span><strong id="summary-q1">—</strong></div><div><span>MEDIAN</span><strong id="summary-median">—</strong></div><div><span>Q3</span><strong id="summary-q3">—</strong></div><div><span>MAX</span><strong id="summary-max">—</strong></div></div><p class="method-explanation">Quartiles use the median of each half, excluding the middle value for odd-sized datasets. This convention is the same for sample and population data.</p></div>
+      <div class="percentile-panel"><div class="panel-kicker">PERCENTILE EXPLORER</div><h3>Find a percentile</h3><p class="topic-description">The pth percentile marks a position in the ordered data. This explorer interpolates between adjacent values.</p><div class="percentile-control"><label for="percentile-input">PERCENTILE <output id="percentile-label" for="percentile-input">50</output></label><input id="percentile-input" type="range" min="0" max="100" value="50"></div><div class="topic-formula" data-tex="h = (n-1)\frac{p}{100}">Position = (n − 1) × p / 100</div><div class="topic-result"><span>YOUR PERCENTILE VALUE</span><strong id="percentile-value">—</strong></div><p class="method-explanation">The position h is zero-indexed; interpolate between adjacent values. Interpolation may differ from the median-of-halves quartiles above.</p></div></div>
+    </div></section>
+    <section class="learning-section wrap" id="distribution">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 06 / THE SHAPE OF THINGS</div><h2>Histogram & skewness</h2></div><p>Look beyond the average to see the shape of the distribution.</p></div>
+      <div class="distribution-layout"><div><div class="distribution-head"><div><h3>Histogram</h3><p class="topic-description">A histogram groups values into intervals, or bins. Each bar shows how many observations fall in that interval.</p></div><label class="bin-control" for="bin-count">BINS <select id="bin-count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></label></div><div id="histogram" class="histogram" role="img" aria-label="Histogram of your dataset"></div><p id="histogram-note" class="method-explanation"></p></div>
+      <article class="skew-panel"><div class="panel-kicker">DIRECTION OF THE TAIL</div><h3>Skewness</h3><p class="topic-description">Skewness measures asymmetry. Positive values indicate a longer right tail; negative values indicate a longer left tail. Zero indicates no moment-based skew.</p><div class="topic-formula" id="skew-formula">g₁ = m₃ / m₂^(3/2)</div><div class="topic-result"><span>YOUR SKEWNESS</span><strong id="skew-value">—</strong></div><p id="skew-note" class="method-explanation"></p><p class="method-explanation">m₂ and m₃ are the averages of the squared and cubed deviations from the mean.</p></article></div>
+    </section>
+    <section class="learning-band paired-band" id="relationships"><div class="wrap">
+      <div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> 07 / BETTER TOGETHER</div><h2>Correlation & covariance</h2></div><p>Explore how two variables move together.</p></div>
+      <div class="paired-layout"><div class="paired-input"><h3>Add a second variable</h3><p class="topic-description">Your first dataset is X. Enter one Y value for each X value, in the same order.</p><label for="paired-input">Y VALUES</label><textarea id="paired-input" rows="4" spellcheck="false">3, 5, 5, 6, 7, 9, 8, 11, 12, 14</textarea><p id="paired-status" class="method-explanation" aria-live="polite"></p><svg id="scatterplot" viewBox="0 0 400 220" role="img" aria-label="Scatterplot of paired X and Y values"></svg></div>
+      <div class="paired-measures"><article><span class="topic-index coral">01</span><h3>Covariance</h3><p class="topic-description">Measures how two variables vary together. The sign indicates direction, while its magnitude depends on the units used.</p><div class="topic-formula" id="covariance-formula">Cov(X, Y) = Σ[(x − μₓ)(y − μᵧ)] / N</div><div class="topic-result"><span>YOUR COVARIANCE</span><strong id="covariance-value">—</strong></div></article><article><span class="topic-index blue">02</span><h3>Correlation</h3><p class="topic-description">Pearson correlation standardizes covariance to a value from −1 to 1. It describes linear association, not causation.</p><div class="topic-formula" data-tex="r = \frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2\sum_{i=1}^{n}(y_i-\bar{y})^2}}">r = Σ[(x − x̄)(y − ȳ)] / √(Σ(x − x̄)² Σ(y − ȳ)²)</div><div class="topic-result"><span>YOUR CORRELATION</span><strong id="correlation-value">—</strong></div></article></div></div>
+    </div></section>
+    <section class="learning-section wrap" id="symbols"><div class="topic-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REFERENCE / READING THE FORMULAS</div><h2>What the symbols mean</h2></div><p>A guide to the notation used throughout the page.</p></div>
+      <dl class="symbol-grid">
+        <div><dt data-tex="X,\ Y">X, Y</dt><dd>Variables being observed; X is the first dataset and Y is its paired dataset.</dd></div>
+        <div><dt data-tex="x_i,\ y_i">xᵢ, yᵢ</dt><dd>The ith observed values of X and Y. Matching indices identify a pair.</dd></div>
+        <div><dt data-tex="i">i</dt><dd>The observation index, counting from 1 to the number of observations.</dd></div>
+        <div><dt data-tex="N,\ n">N, n</dt><dd>Population size N and sample size n. In general formulas, n can denote the number of entered values.</dd></div>
+        <div><dt data-tex="\sum_{i=1}^{n}">Σ</dt><dd>Sum the following expression for each index from 1 through n; N is used for a population.</dd></div>
+        <div><dt data-tex="\mu,\ \mu_X,\ \mu_Y">μ, μX, μY</dt><dd>Population mean; subscripts identify the mean of X or Y.</dd></div>
+        <div><dt data-tex="\bar{x},\ \bar{y}">x̄, ȳ</dt><dd>Means of the observed X and Y values; sample means when working with a sample.</dd></div>
+        <div><dt data-tex="\sigma^2,\ s^2">σ², s²</dt><dd>Population variance and sample variance, respectively.</dd></div>
+        <div><dt data-tex="\sigma,\ s">σ, s</dt><dd>Population and sample standard deviations, respectively.</dd></div>
+        <div><dt data-tex="x_{\min},\ x_{\max}">xmin, xmax</dt><dd>The smallest and largest observations in the dataset.</dd></div>
+        <div><dt data-tex="Q_1,\ Q_3,\ \operatorname{IQR}">Q1, Q3, IQR</dt><dd>The first quartile, third quartile, and their difference, the interquartile range.</dd></div>
+        <div><dt data-tex="p,\ h">p, h</dt><dd>The requested percentile from 0 to 100 and its zero-indexed position in the sorted data.</dd></div>
+        <div><dt data-tex="m_2,\ m_3">m₂, m₃</dt><dd>The average squared and cubed deviations from the observed mean, respectively.</dd></div>
+        <div><dt data-tex="\gamma_1,\ g_1,\ G_1">γ₁, g₁, G₁</dt><dd>Population skewness, unadjusted sample skewness, and adjusted sample skewness. Both unadjusted forms use the ratio below.</dd><dd class="symbol-equation" data-tex="g_1 = \frac{m_3}{m_2^{3/2}}">g₁ = m₃ / m₂^(3/2)</dd></div>
+        <div><dt data-tex="\operatorname{Cov}(X,Y),\ s_{xy}">Cov(X,Y), sxy</dt><dd>Population covariance and sample covariance of paired variables X and Y.</dd></div>
+        <div><dt data-tex="r">r</dt><dd>Pearson correlation, a unitless measure of linear association between paired variables.</dd></div>
+        <div><dt data-tex="n-1">n − 1</dt><dd>The degrees of freedom used for sample variance and covariance after estimating sample means.</dd></div>
+        <div><dt data-tex="\sqrt{\phantom{x}},\ {^2},\ {^{3/2}},\ \approx">√, ², ³⁄², ≈</dt><dd>Square root, square, power of three halves, and approximately equal. Displayed calculations may be rounded.</dd></div>
+        <div><dt data-tex="=,\ -,\ \frac{a}{b}">=, −, a/b</dt><dd>Equals, subtraction, and division: the numerator a is divided by the denominator b.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="brand-mark">∴</span><span>STATISTICS<span class="brand-dot">.</span></span></a><span>MAKING SENSE OF THE NUMBERS, ONE STEP AT A TIME.</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
