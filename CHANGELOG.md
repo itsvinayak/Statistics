@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refactored the curriculum into a connected topic map with prerequisite, related-topic, and next-topic navigation.
 - Rendered formulas and worked calculations using locally bundled KaTeX and added a guide to their symbols.
 - Added introductory statistics, applications, a comparison table, population and sample examples, a data-type tree, and measurement scales.
 - Explained Bessel's correction and grouped the calculator topics as Session 2.

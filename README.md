@@ -7,6 +7,7 @@ A static, interactive guide to descriptive statistics. Open [index.html](index.h
 - Introduction to statistical applications, descriptive and inferential statistics, populations and samples, data types, and measurement scales.
 - Bessel's correction and why sample variance uses `n - 1` degrees of freedom.
 - Random variables and the distinction between populations and samples.
+- A topic relationship map that links the foundation, dataset, center, position, shape, and paired relationships sections.
 - Central tendency: mean, median, and mode, including multimodal datasets.
 - Spread: range, variance, standard deviation, and interquartile range.
 - Five-number summary: minimum, Q1, median, Q3, and maximum. Quartiles use the median of each half, excluding the overall median for odd-sized datasets.
